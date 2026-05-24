@@ -1,0 +1,6 @@
+{
+  "name": "Event Ticket Booking API",
+  "description": "Complete RESTful API with authentication, event management, categories, bookings, and interactive Swagger-compliant explorer Dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,260 @@
+{
+  "info": {
+    "name": "Event Ticket Booking API - TicketHub Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman Collection for testing the Event Ticket Booking System. Includes dynamic Authorization environment bindings."
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"alex_dev\",\n  \"email\": \"alex@gmail.com\",\n  \"password\": \"user123\",\n  \"role\": \"User\"\n}"
+            },
+            "url": {
+              "raw": "{{APP_URL}}/api/auth/register",
+              "host": ["{{APP_URL}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alex@gmail.com\",\n  \"password\": \"user123\"\n}"
+            },
+            "url": {
+              "raw": "{{APP_URL}}/api/auth/login",
+              "host": ["{{APP_URL}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Retrieve Current Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{JWT_TOKEN}}" }
+            ],
+            "url": {
+              "raw": "{{APP_URL}}/api/auth/profile",
+              "host": ["{{APP_URL}}"],
+              "path": ["api", "auth", "profile"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Query Event Listings (Search & Filter)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{APP_URL}}/api/events?search=Global&categoryId=cat_tech&page=1&limit=5",
+              "host": ["{{APP_URL}}"],
+              "path": ["api", "events"],
+              "query": [
+                { "key": "search", "value": "Global" },
+                { "key": "categoryId", "value": "cat_tech" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "5" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Event Details",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{APP_URL}}/api/events/evt_nextjs_summit",
+              "host": ["{{APP_URL}}"],
+              "path": ["api", "events", "evt_nextjs_summit"]
+            }
+          }
+        },
+        {
+          "name": "Create Event (Organizer/Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{JWT_TOKEN}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Cloud Native Architectures 2026\",\n  \"description\": \"Advanced lecture series detailing microservices, container routing, and event schemas.\",\n  \"dateTime\": \"2026-09-12T13:00:00Z\",\n  \"venueId\": \"venue_silicon_hall\",\n  \"categoryId\": \"cat_tech\",\n  \"price\": 75.00,\n  \"maxAttendees\": 150,\n  \"imageUrl\": \"https://images.unsplash.com/photo-1540575467063-178a50c2df87\"\n}"
+            },
+            "url": {
+              "raw": "{{APP_URL}}/api/events",
+              "host": ["{{APP_URL}}"],
+              "path": ["api", "events"]
+            }
+          }
+        },
+        {
+          "name": "Update Event (Organizer/Admin Owner)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{JWT_TOKEN}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 89.99,\n  \"maxAttendees\": 200\n}"
+            },
+            "url": {
+              "raw": "{{APP_URL}}/api/events/evt_nextjs_summit",
+              "host": ["{{APP_URL}}"],
+              "path": ["api", "events", "evt_nextjs_summit"]
+            }
+          }
+        },
+        {
+          "name": "Delete Event (Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{JWT_TOKEN}}" }
+            ],
+            "url": {
+              "raw": "{{APP_URL}}/api/events/evt_nextjs_summit",
+              "host": ["{{APP_URL}}"],
+              "path": ["api", "events", "evt_nextjs_summit"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Purchase Event Tickets",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{JWT_TOKEN}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": \"evt_nextjs_summit\",\n  \"quantity\": 3\n}"
+            },
+            "url": {
+              "raw": "{{APP_URL}}/api/bookings",
+              "host": ["{{APP_URL}}"],
+              "path": ["api", "bookings"]
+            }
+          }
+        },
+        {
+          "name": "Get Bookings History",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{JWT_TOKEN}}" }
+            ],
+            "url": {
+              "raw": "{{APP_URL}}/api/bookings",
+              "host": ["{{APP_URL}}"],
+              "path": ["api", "bookings"]
+            }
+          }
+        },
+        {
+          "name": "Get Booking Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{JWT_TOKEN}}" }
+            ],
+            "url": {
+              "raw": "{{APP_URL}}/api/bookings/bkg_1",
+              "host": ["{{APP_URL}}"],
+              "path": ["api", "bookings", "bkg_1"]
+            }
+          }
+        },
+        {
+          "name": "Cancel / Refund Ticket Booking",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{JWT_TOKEN}}" }
+            ],
+            "url": {
+              "raw": "{{APP_URL}}/api/bookings/bkg_1",
+              "host": ["{{APP_URL}}"],
+              "path": ["api", "bookings", "bkg_1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin Panel",
+      "item": [
+        {
+          "name": "List Registered Users (Admin only)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{JWT_TOKEN}}" }
+            ],
+            "url": {
+              "raw": "{{APP_URL}}/api/users",
+              "host": ["{{APP_URL}}"],
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "Fetch Dashboard Analytics (Admin/Organizer)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{JWT_TOKEN}}" }
+            ],
+            "url": {
+              "raw": "{{APP_URL}}/api/analytics",
+              "host": ["{{APP_URL}}"],
+              "path": ["api", "analytics"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "APP_URL",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "JWT_TOKEN",
+      "value": "<paste-your-token-here>",
+      "type": "string"
+    }
+  ]
+}
